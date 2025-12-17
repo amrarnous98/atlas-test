@@ -588,7 +588,6 @@ body {
   flex-direction: row;
   cursor: auto !important;
   transition: all 0.3s ease-in-out;
-  /* border: 2px solid transparent; */
   max-width: calc(50% - 21px);
   position: relative;
   width: 100%;
