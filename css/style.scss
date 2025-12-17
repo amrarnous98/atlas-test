@@ -392,6 +392,7 @@ body {
 
 // ===== CENTRAL HUB =====
 .central-hub {
+    top: 485px !important;
     z-index: 15;
     transform: translate(50%, -33%) !important;
 }
@@ -431,9 +432,34 @@ body {
     }
 }
 
+// HR Information Box
+.hr-info-box {
+    top: 240px; // Position above the central hub
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 16;
+    
+    .info-box-content {
+        max-width: 280px;
+        
+        .info-title {
+            font-size: 1.1rem;
+            color: $dark-gray;
+            margin-bottom: $space-xs;
+        }
+        
+        .info-text {
+            font-size: 0.85rem;
+            color: $dark-gray;
+            line-height: 1.4;
+            margin: 0;
+        }
+    }
+}
+
 // ===== TOP FUNCTIONS SECTION =====
 .top-functions {
-    top: 13.89%;
+    top: 55px;
     left: 49.2%;
     transform: translateX(-50%);
     display: flex;

@@ -254,6 +254,7 @@ body {
 }
 
 .central-hub {
+  top: 485px !important;
   z-index: 15;
   transform: translate(50%, -33%) !important;
 }
@@ -293,8 +294,29 @@ body {
   color: #FFFFFF;
 }
 
+.hr-info-box {
+  top: 240px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 16;
+}
+.hr-info-box .info-box-content {
+  max-width: 280px;
+}
+.hr-info-box .info-box-content .info-title {
+  font-size: 1.1rem;
+  color: #2C3E50;
+  margin-bottom: 0.5rem;
+}
+.hr-info-box .info-box-content .info-text {
+  font-size: 0.85rem;
+  color: #2C3E50;
+  line-height: 1.4;
+  margin: 0;
+}
+
 .top-functions {
-  top: 13.89%;
+  top: 55px;
   left: 49.2%;
   transform: translateX(-50%);
   display: flex;
