@@ -1,6 +1,6 @@
 # HR Management Infographic
 
-A dynamic, interactive HR management system visualization built with HTML, CSS, and JavaScript.
+A converted HR management Infographic from photo to code built with HTML, CSS, and JavaScript.
 
 ## Features
 
@@ -37,14 +37,3 @@ A dynamic, interactive HR management system visualization built with HTML, CSS, 
     ├── icons/          # Icon resources
     └── svg/            # SVG graphics
 ```
-
-## Browser Support
-
-- Chrome 60+
-- Firefox 55+
-- Safari 12+
-- Edge 79+
-
-## License
-
-This project is for educational/training purposes.
