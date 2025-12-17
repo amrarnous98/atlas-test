@@ -108,39 +108,9 @@ $ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 }
 
-// SVG Animation Classes
-.svg-background {
-    svg {
-        path {
-            @include animate-svg-path;
-            
-            &.animated {
-                stroke-dashoffset: 0;
-                fill: var(--original-fill);
-            }
-        }
-        
-        g:not(.no-animate) {
-            opacity: 0;
-            transform: scale(0.8);
-            
-            &.animated {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-    }
-}
 
-// Content Animation Classes
-.animate-element {
-    @include animate-in;
-    
-    &.animate-in-view {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
+
+
 
 // Stagger animation delays
 .stagger-1 { animation-delay: 0.1s; }
@@ -669,23 +639,7 @@ body {
     margin: 0 auto $space-sm;
 }
 
-.gear-animation {
-    position: absolute;
-    top: -10px;
-    right: -10px;
-    width: 40px;
-    height: 40px;
-    background: $primary-orange;
-    border-radius: $radius-circle;
-    @include flex-center;
-    box-shadow: $shadow-medium;
-    animation: spin 3s linear infinite;
 
-    i {
-        font-size: 1.2rem;
-        color: $white;
-    }
-}
 
 // HR Information Box
 .hr-info-box {
@@ -775,201 +729,13 @@ body {
     }
 }
 
-// ===== BOTTOM TOOLS SECTION =====
-.bottom-tools {
-    bottom: 10%;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: $space-xl;
-    z-index: 10;
-    max-width: 90%;
-}
 
-.tool-section,
-.results-section {
-    @include glassmorphism(0.95);
-    padding: $space-md;
-    border-radius: $radius-lg;
-    box-shadow: $shadow-medium;
 
-    h4 {
-        color: $dark-gray;
-        font-weight: 700;
-        margin-bottom: $space-md;
-        text-align: center;
-        font-size: 1.2rem;
-    }
-}
 
-.tools-grid,
-.results-grid {
-    @include responsive-grid(auto-fit);
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-}
 
-.tool-item,
-.result-item {
-    @include flex-center;
-    flex-direction: column;
-    padding: $space-sm;
-    @include gradient-bg($light-blue, $white);
-    border-radius: $radius-md;
-    cursor: pointer;
-    transition: all $transition-medium;
-    border: 2px solid transparent;
 
-    &:hover {
-        transform: translateY(-2px);
-        border-color: $primary-blue;
-        box-shadow: $shadow-light;
 
-        i {
-            transform: scale(1.1);
-            color: $primary-orange;
-        }
-    }
 
-    i {
-        font-size: 1.5rem;
-        color: $primary-blue;
-        margin-bottom: 0.5rem;
-        transition: all $transition-fast;
-    }
-
-    span {
-        font-size: 0.8rem;
-        font-weight: 600;
-        text-align: center;
-        color: $dark-gray;
-        line-height: 1.2;
-    }
-}
-
-// ===== RIGHT ELEMENTS =====
-.right-elements {
-    top: 60%;
-    right: 10%;
-    width: 280px;
-    z-index: 10;
-}
-
-.element-group {
-    display: flex;
-    flex-direction: column;
-    gap: $space-md;
-}
-
-.element-item {
-    @include gradient-bg($white, $light-orange);
-    padding: $space-md;
-    border-radius: $radius-lg;
-    box-shadow: $shadow-medium;
-    cursor: pointer;
-    transition: all $transition-medium;
-    border: 2px solid $primary-orange;
-
-    &:hover {
-        transform: translateX(-5px);
-        box-shadow: $shadow-heavy;
-        @include gradient-bg($primary-orange, $secondary-orange);
-
-        i {
-            color: $white;
-        }
-
-        span {
-            color: $white;
-        }
-    }
-
-    i {
-        font-size: 2rem;
-        color: $primary-orange;
-        margin-left: $space-sm;
-        transition: all $transition-fast;
-    }
-
-    span {
-        font-weight: 600;
-        color: $dark-gray;
-        transition: all $transition-fast;
-    }
-}
-
-// ===== FINAL COMPONENTS =====
-.final-components {
-    z-index: 10;
-
-    h4 {
-        color: $dark-gray;
-        font-weight: 700;
-        font-size: 1.4rem;
-        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    }
-}
-
-// ===== EXTERNAL FUNCTIONS =====
-.external-functions {
-    top: 40%;
-    left: 3%;
-    width: 300px;
-    z-index: 10;
-}
-
-.function-group {
-    @include glassmorphism(0.95);
-    padding: $space-md;
-    border-radius: $radius-lg;
-    box-shadow: $shadow-medium;
-
-    h5 {
-        color: $primary-blue;
-        font-weight: 700;
-        margin-bottom: $space-md;
-        text-align: center;
-        font-size: 1.1rem;
-    }
-}
-
-.func-item {
-    display: flex;
-    align-items: center;
-    padding: $space-sm;
-    margin-bottom: $space-sm;
-    @include gradient-bg($white, $light-blue);
-    border-radius: $radius-sm;
-    cursor: pointer;
-    transition: all $transition-medium;
-    border: 1px solid transparent;
-
-    &:hover {
-        transform: translateX(5px);
-        border-color: $primary-blue;
-        @include gradient-bg($primary-blue, $secondary-blue);
-
-        i {
-            color: $white;
-        }
-
-        span {
-            color: $white;
-        }
-    }
-
-    i {
-        font-size: 1.2rem;
-        color: $primary-blue;
-        margin-left: $space-sm;
-        transition: all $transition-fast;
-    }
-
-    span {
-        font-weight: 600;
-        color: $dark-gray;
-        transition: all $transition-fast;
-    }
-}
 
 // ===== MODAL STYLES =====
 .modal {
@@ -1103,26 +869,6 @@ body {
 }
 
 // ===== UTILITY CLASSES =====
-.loading-spinner {
-    display: inline-block;
-    width: 20px;
-    height: 20px;
-    border: 3px solid rgba(255, 255, 255, 0.3);
-    border-radius: 50%;
-    border-top-color: #fff;
-    animation: spin 1s ease-in-out infinite;
-}
-
-.success-state {
-    @include gradient-bg(#27ae60, #2ecc71);
-    color: white;
-}
-
-.error-state {
-    @include gradient-bg(#e74c3c, #c0392b);
-    color: white;
-}
-
 .interactive-glow {
     &:hover {
         box-shadow: 0 0 20px rgba(74, 144, 194, 0.6);
@@ -1152,11 +898,7 @@ body {
 
 // Apply states to interactive elements
 .circle-btn,
-.function-item,
-.tool-item,
-.result-item,
-.element-item,
-.func-item {
+.function-item {
     @extend %button-state;
     @extend %hover-effect;
     @extend %active-state;
