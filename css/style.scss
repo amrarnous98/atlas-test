@@ -110,7 +110,7 @@ body {
 
 // ===== LAYOUT COMPONENTS =====
 .svg-background {
-    width: 700px;
+    width: 835px;
     height: auto;
     margin: auto;
 
@@ -121,7 +121,7 @@ body {
 }
 
 .main-content {
-    width: 760px;
+    width: 891px;
     height: 100%;
     margin: auto;
     position: absolute;
@@ -143,20 +143,9 @@ body {
 
 // ===== ENVIRONMENT SECTIONS =====
 .external-environment {
-    top: 15%;
-    left: 5%;
-    width: 350px;
-    z-index: 10;
-
-    .section-title h3 {
-        color: $primary-blue;
-    }
-}
-
-.internal-environment {
-    top: 5%;
-    right: 10%;
-    width: 240px;
+    top: 3.5%;
+    left: 6.5%;
+    width: 310px;
     z-index: 10;
 
     .section-title h3 {
@@ -166,6 +155,57 @@ body {
         text-align: center;
         margin: auto; // Consistent bottom margin
     }
+
+    .external-env-side-title {
+        max-width: 100px;
+        text-align: center;
+        position: absolute;
+        right: 2%;
+        top: 67%;
+
+        h3 {
+            font-size: 1rem;
+
+        }
+    }
+
+}
+
+.internal-environment {
+    top: 3%;
+    right: 6.5%;
+    width: 310px;
+    z-index: 10;
+
+    .section-title h3 {
+        color: $dark-gray;
+        max-width: 145px; // Increase max-width for better text layout
+        font-size: 1rem;
+        text-align: center;
+        margin: auto; // Consistent bottom margin
+    }
+
+    .internal-env-side-title {
+        max-width: 100px;
+        text-align: center;
+        position: absolute;
+        left: 0;
+        top: 85%;
+
+        h3 {
+            font-size: 1rem;
+
+        }
+    }
+
+    .internal-env-bottom {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: absolute;
+        right: -4%;
+    }
+
 }
 
 // ===== CIRCLE BUTTONS =====
@@ -195,29 +235,69 @@ body {
         font-size: 0.65rem;
         transition: all $transition-medium;
         z-index: 100;
-        max-width: 230px;
+        min-width: 120px;
+        max-width: 120px;
         width: 100%;
         display: inline-block;
     }
 
     &:hover span {
         opacity: 1;
-        transform: translateX(-80%) translateY(-5px);
+        transform: translateX(-60%) translateY(-82%);
     }
 }
 
 // External Environment Buttons
+
 .external-btn {
     border-color: $primary-blue;
-    @include gradient-bg($white, $light-blue);
+    background: $white;
+    border-width: 6px;
+    border-style: solid;
+
+    // Dynamic margin for curved layout pattern like reference
+    &:nth-child(1) {
+        margin-inline-end: 6rem;
+    }
+
+    // First button - most offset
+    &:nth-child(2) {
+        margin-inline-end: $space-md;
+        margin-bottom: 0.5rem;
+    }
+
+    // Second button
+    &:nth-child(3) {
+        margin-inline-end: $space-sm;
+        margin-bottom: 0.5rem;
+    }
+
+    // Third button
+    &:nth-child(4) {
+        margin-bottom: 0.5rem;
+    }
+
+    // Fourth button
+    &:nth-child(5) {
+        margin-bottom: 0; // Last button no negative margin
+    }
+
+    &:nth-child(6) {
+        margin-inline-end: $space-md;
+        margin-bottom: 0; // Last button no negative margin
+    }
+
+
+    // Sixth button - least offset
 
     i {
         color: $primary-blue;
     }
 
     &:hover {
-        @include gradient-bg($primary-blue, $secondary-blue);
+        background: $primary-blue;
         border-color: $primary-blue;
+        transform: translateY(-3px) scale(1.02);
 
         i {
             color: $white;
@@ -231,34 +311,34 @@ body {
     background: $white;
     border-width: 6px;
     border-style: solid;
-    margin-bottom: 0.25rem;
 
     // Dynamic margin for curved layout pattern like reference
     &:nth-child(1) {
-        margin-inline-start: $space-xl;
+        margin-inline-start: 6.8rem;
+        margin-bottom: -2.1rem;
     }
 
     // First button - most offset
     &:nth-child(2) {
         margin-inline-start: $space-md;
+        margin-bottom: 0.5rem;
     }
 
     // Second button
     &:nth-child(3) {
         margin-inline-start: $space-sm;
+        margin-bottom: 0.5rem;
     }
 
     // Third button
     &:nth-child(4) {
-        margin-inline-start: 0.25rem;
+        margin-bottom: 0.5rem;
     }
 
     // Fourth button
     &:nth-child(5) {
-        margin-inline-start: 0.25rem;
+        margin-bottom: 0; // Last button no negative margin
     }
-
-
 
     // Sixth button - least offset
 
@@ -283,6 +363,31 @@ body {
     flex-direction: column;
     align-items: flex-start; // Align buttons to start for consistent spacing
 
+    &--external {
+        align-items: flex-end;
+    }
+}
+
+// Additional Elements Section
+.additional-elements {
+    margin-top: $space-md;
+
+    .simple-element {
+        max-width: 110px;
+
+        img {
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        }
+
+        .element-text {
+            font-size: 0.85rem;
+            color: $dark-gray;
+            line-height: 1.3;
+            font-weight: 600;
+            margin: 0;
+            max-width: 100px;
+        }
+    }
 }
 
 // ===== CENTRAL HUB =====
