@@ -139,7 +139,6 @@ class HRAnimationSystem {
             '.function-item',
             '.external-function-item-simple',
             '.result-item-simple',
-            '.curved-function-item'
         ];
         
         animatableSelectors.forEach(selector => {
@@ -397,8 +396,8 @@ class HRAnimationSystem {
     }
     
     addInteractiveEnhancements() {
-        // Enhanced hover effects for all interactive elements
-        const interactiveElements = document.querySelectorAll('.circle-btn, .function-item, .curved-function-item');
+        // Enhanced hover effects for all interactive elements (excluding function-item)
+        const interactiveElements = document.querySelectorAll('.circle-btn, .curved-function-item, .external-function-item-simple, .result-item-simple');
         
         interactiveElements.forEach(element => {
             // Mouse enter
@@ -440,35 +439,7 @@ class HRAnimationSystem {
                     });
                 }
             });
-            
-            // Click effect
-            element.addEventListener('click', (e) => {
-                const ripple = document.createElement('div');
-                ripple.style.cssText = `
-                    position: absolute;
-                    border-radius: 50%;
-                    background: rgba(74, 144, 194, 0.3);
-                    pointer-events: none;
-                    transform: scale(0);
-                `;
-                
-                element.style.position = 'relative';
-                element.appendChild(ripple);
-                
-                const rect = element.getBoundingClientRect();
-                const size = Math.max(rect.width, rect.height);
-                ripple.style.width = ripple.style.height = size + 'px';
-                ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
-                ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
-                
-                gsap.to(ripple, {
-                    scale: 2,
-                    opacity: 0,
-                    duration: 0.6,
-                    ease: "power2.out",
-                    onComplete: () => ripple.remove()
-                });
-            });
+
         });
         
         // Add special effects for central hub
