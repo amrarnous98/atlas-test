@@ -1,53 +1,4 @@
 /* SCSS Styles for HR Management Infographic */
-.loading-screen {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: linear-gradient(135deg, #4A90C2 0%, #F4B942 100%);
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.loading-screen .loading-logo {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  background: #FFFFFF;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-}
-.loading-screen .loading-logo img {
-  width: 60px;
-  height: 60px;
-  opacity: 0;
-}
-.loading-screen .loading-progress {
-  position: absolute;
-  bottom: 20%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 200px;
-  height: 4px;
-  background: rgba(255, 255, 255, 0.3);
-  border-radius: 2px;
-  overflow: hidden;
-}
-.loading-screen .loading-progress::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: #FFFFFF;
-  border-radius: 2px;
-}
-
 .page-wrapper {
   opacity: 0;
 }
@@ -939,21 +890,6 @@ body {
 .interactive-glow:hover {
   box-shadow: 0 0 20px rgba(74, 144, 194, 0.6);
   transition: box-shadow 0.3s ease-in-out;
-}
-
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #ECF0F1;
-  border-radius: 8px;
-}
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, #4A90C2 0%, #F4B942 100%);
-  border-radius: 8px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(135deg, #F4B942 0%, #4A90C2 100%);
 }
 
 .circle-btn,
