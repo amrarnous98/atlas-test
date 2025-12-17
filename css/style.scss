@@ -393,38 +393,24 @@ body {
 // ===== CENTRAL HUB =====
 .central-hub {
     z-index: 15;
+    transform: translate(50%, -33%) !important;
 }
 
 .main-hub-container {
     text-align: center;
-    padding: $space-md;
-    @include glassmorphism();
-    border-radius: $radius-lg;
-    box-shadow: $shadow-heavy;
 
     h2 {
-        font-size: 1.8rem;
+        max-width: 140px;
+        font-size: 1.3rem;
         font-weight: 700;
-        color: $dark-gray;
+        color: #2C3E50;
         margin-bottom: 0;
     }
 }
 
 .central-brain {
     position: relative;
-    width: 120px;
-    height: 120px;
     margin: 0 auto $space-sm;
-    @include flex-center;
-    @include gradient-bg($primary-blue, $primary-orange);
-    border-radius: $radius-circle;
-    box-shadow: $shadow-heavy;
-
-    i.fa-brain {
-        font-size: 3rem;
-        color: $white;
-        z-index: 2;
-    }
 }
 
 .gear-animation {
@@ -447,24 +433,26 @@ body {
 
 // ===== TOP FUNCTIONS SECTION =====
 .top-functions {
-    top: 5%;
-    left: 50%;
+    top: 13.89%;
+    left: 49.2%;
     transform: translateX(-50%);
     display: flex;
-    gap: $space-md;
+    gap: 2.1rem;
     z-index: 10;
+    flex-wrap: wrap;
+    max-width: 136px;
 }
 
 .function-item {
     @include flex-center;
-    flex-direction: column;
-    padding: $space-sm;
-    background: $white;
-    border-radius: $radius-md;
-    box-shadow: $shadow-light;
+    flex-direction: row;
     cursor: pointer;
     transition: all $transition-medium;
-    border: 2px solid transparent;
+    /* border: 2px solid transparent; */
+    max-width: calc(100% / 2 - 21px);
+    position: relative;
+    width: 100%;
+    position: relative;
 
     &:hover {
         transform: translateY(-3px);
@@ -484,10 +472,26 @@ body {
     }
 
     span {
-        font-size: 0.9rem;
-        font-weight: 600;
+        font-size: 0.8rem;
         color: $dark-gray;
         text-align: center;
+        position: absolute;
+        font-weight: bold;
+
+    }
+
+    &--text-right {
+        span {
+            position: absolute;
+            right: -108%;
+        }
+    }
+
+    &--text-left {
+        span {
+            position: absolute;
+            left: -108%;
+        }
     }
 }
 
