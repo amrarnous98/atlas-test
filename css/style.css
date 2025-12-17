@@ -814,4 +814,60 @@ body {
   font-weight: 600;
 }
 
+.bottom-curved-section {
+  bottom: 21%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 45%;
+  z-index: 15;
+}
+.bottom-curved-section .curved-background {
+  position: relative;
+}
+.bottom-curved-section .curved-background .curved-content .curved-title {
+  color: #FFFFFF;
+  margin-bottom: -50px;
+}
+.bottom-curved-section .curved-background .curved-content .curved-title h4 {
+  font-size: 1rem;
+  margin: -10px;
+  padding-top: 22px;
+}
+.bottom-curved-section .curved-background .curved-content .curved-functions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.bottom-curved-section .curved-background .curved-content .curved-functions .curved-function-item {
+  flex: 0 1 auto;
+  max-width: calc(20% - 4px);
+}
+.bottom-curved-section .curved-background .curved-content .curved-functions .curved-function-item:first-child {
+  padding-bottom: 46px;
+}
+.bottom-curved-section .curved-background .curved-content .curved-functions .curved-function-item:not(:first-child):not(:last-child) {
+  padding-top: 70px;
+}
+.bottom-curved-section .curved-background .curved-content .curved-functions .curved-function-item:last-child {
+  padding-bottom: 46px;
+}
+.bottom-curved-section .curved-background .curved-content .curved-functions .curved-function-item .img-wrapper {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bottom-curved-section .curved-background .curved-content .curved-functions .curved-function-item .img-wrapper img {
+  width: 44px !important;
+  height: 44px !important;
+}
+.bottom-curved-section .curved-background .curved-content .curved-functions .curved-function-item span {
+  color: #2C3E50;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: block;
+  line-height: 1.2;
+  max-width: 60px;
+}
+
 /*# sourceMappingURL=style.css.map */
