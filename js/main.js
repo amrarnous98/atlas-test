@@ -588,6 +588,118 @@ const a11yEnhancements = {
     }
 };
 
+// ===== MODAL FUNCTIONALITY FOR CIRCLE BUTTONS =====
+
+class ModalManager {
+    constructor() {
+        this.modal = null;
+        this.modalTitle = null;
+        this.modalBody = null;
+        this.init();
+    }
+    
+    init() {
+        document.addEventListener('DOMContentLoaded', () => {
+            this.setupModal();
+            this.bindEvents();
+        });
+    }
+    
+    setupModal() {
+        this.modal = new bootstrap.Modal(document.getElementById('detailModal'));
+        this.modalTitle = document.getElementById('detailModalLabel');
+        this.modalBody = document.getElementById('modalBody');
+    }
+    
+    bindEvents() {
+        // Add click event listeners to all circle buttons
+        const circleButtons = document.querySelectorAll('.circle-btn');
+        circleButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                this.handleButtonClick(button);
+            });
+            
+            // Add hover effects for better UX
+            button.addEventListener('mouseenter', () => {
+                button.style.transform = 'scale(1.05)';
+                button.style.transition = 'transform 0.3s ease';
+            });
+            
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'scale(1)';
+            });
+            
+            // Add keyboard navigation
+            button.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    this.handleButtonClick(button);
+                }
+            });
+            
+            // Make buttons focusable and accessible
+            button.setAttribute('tabindex', '0');
+            button.setAttribute('role', 'button');
+            button.setAttribute('aria-label', button.querySelector('span').textContent);
+        });
+    }
+    
+    handleButtonClick(button) {
+        const title = button.getAttribute('data-title');
+        const content = button.getAttribute('data-content');
+        const category = button.getAttribute('data-category');
+        
+        if (title && content) {
+            this.showModal(title, content, category);
+        } else {
+            console.warn('Button missing required data attributes:', button);
+            this.showModal(
+                'معلومات غير متوفرة',
+                'عذراً، المعلومات حول هذا العنصر غير متوفرة في الوقت الحالي.',
+                'info'
+            );
+        }
+    }
+    
+    showModal(title, content, category = '') {
+        // Update modal title
+        this.modalTitle.textContent = title;
+        
+        // Create styled content
+        const contentHTML = this.createModalContent(content, category);
+        this.modalBody.innerHTML = contentHTML;
+        
+        // Show the modal
+        this.modal.show();
+        
+        // Add animation to modal content
+        gsap.fromTo('.modal-content-inner', 
+            { opacity: 0, y: 20 },
+            { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }
+        );
+    }
+    
+    createModalContent(content, category) {
+        const categoryClass = category === 'external' ? 'text-info' : 'text-warning';
+        const categoryIcon = category === 'external' ? 'fas fa-globe' : 'fas fa-building';
+        
+        return `
+            <div class="modal-content-inner">
+                <div class="text-center mb-4">
+                    <i class="${categoryIcon} ${categoryClass}" style="font-size: 3rem;"></i>
+                </div>
+                <div class="content-text" style="line-height: 2; font-size: 1.1rem; text-align: justify;">
+                    ${content}
+                </div>
+            </div>
+        `;
+    }
+}
+
+// Initialize modal manager
+const modalManager = new ModalManager();
+
 // Initialize accessibility enhancements
 document.addEventListener('DOMContentLoaded', () => {
     a11yEnhancements.init();

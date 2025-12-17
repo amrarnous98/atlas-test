@@ -323,10 +323,23 @@ body {
   min-height: 75px;
   flex-shrink: 0;
   transition: all 0.3s ease-in-out;
+  user-select: none;
 }
+
 .circle-btn:hover {
   transform: translateY(-5px) scale(1.05);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  border-color: #007bff;
+}
+
+.circle-btn:focus {
+  outline: 3px solid #007bff;
+  outline-offset: 2px;
+}
+
+.circle-btn:active {
+  transform: translateY(-3px) scale(1.02);
+  transition: all 0.1s ease-in-out;
 }
 .circle-btn i {
   font-size: 1.5rem;
@@ -1093,6 +1106,40 @@ body {
   left: 50%;
   transform: translateX(-50%);
   z-index: 20;
+}
+
+/* ===== MODAL STYLING ===== */
+.modal-content-inner {
+  opacity: 0;
+}
+
+.modal .btn-close-white {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+.modal-body .content-text {
+  font-family: 'Cairo', sans-serif;
+  text-align: justify;
+  line-height: 2;
+}
+
+.modal-header {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+}
+
+.modal-body {
+  direction: rtl;
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .modal-dialog {
+    margin: 1rem;
+  }
+  
+  .modal-body .content-text {
+    font-size: 1rem;
+  }
 }
 .bottom-components-text .components-label {
   text-align: center;
