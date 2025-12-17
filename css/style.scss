@@ -39,6 +39,17 @@ $transition-fast: 0.2s ease-in-out;
 $transition-medium: 0.3s ease-in-out;
 $transition-slow: 0.5s ease-in-out;
 
+// Animation Durations
+$animation-duration-fast: 0.6s;
+$animation-duration-medium: 1.2s;
+$animation-duration-slow: 2.4s;
+$animation-duration-svg: 3s;
+
+// Animation Easings
+$ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+$ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+$ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+
 // ===== MIXINS =====
 @mixin flex-center {
     display: flex;
@@ -48,6 +59,233 @@ $transition-slow: 0.5s ease-in-out;
 
 @mixin gradient-bg($color1, $color2, $angle: 135deg) {
     background: linear-gradient($angle, $color1 0%, $color2 100%);
+}
+
+// Animation Helper Mixins
+@mixin animate-in {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+    will-change: transform, opacity;
+}
+
+@mixin animate-svg-path {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    fill: transparent;
+    will-change: stroke-dashoffset, fill;
+}
+
+@mixin hover-lift {
+    transition: transform $transition-medium, box-shadow $transition-medium;
+    
+    &:hover {
+        transform: translateY(-4px) scale(1.02);
+        box-shadow: $shadow-heavy;
+    }
+}
+
+// ===== LOADING & ANIMATION CLASSES =====
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, $primary-blue 0%, $primary-orange 100%);
+    z-index: 9999;
+    @include flex-center;
+    
+    .loading-logo {
+        width: 120px;
+        height: 120px;
+        border-radius: $radius-circle;
+        background: $white;
+        @include flex-center;
+        box-shadow: $shadow-heavy;
+        
+        img {
+            width: 60px;
+            height: 60px;
+            opacity: 0;
+        }
+    }
+    
+    .loading-progress {
+        position: absolute;
+        bottom: 20%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 200px;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 2px;
+        overflow: hidden;
+        
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: $white;
+            border-radius: 2px;
+        }
+    }
+}
+
+// Page wrapper animation states
+.page-wrapper {
+    opacity: 0;
+    
+    &.loaded {
+        opacity: 1;
+    }
+}
+
+// SVG Animation Classes
+.svg-background {
+    svg {
+        path {
+            @include animate-svg-path;
+            
+            &.animated {
+                stroke-dashoffset: 0;
+                fill: var(--original-fill);
+            }
+        }
+        
+        g {
+            opacity: 0;
+            transform: scale(0.8);
+            
+            &.animated {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    }
+}
+
+// Content Animation Classes
+.animate-element {
+    @include animate-in;
+    
+    &.animate-in-view {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+// Stagger animation delays
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+.stagger-6 { animation-delay: 0.6s; }
+.stagger-7 { animation-delay: 0.7s; }
+.stagger-8 { animation-delay: 0.8s; }
+
+// Enhanced Interactive Elements  
+.circle-btn {
+    @include hover-lift;
+    transform-origin: center;
+    
+    &:hover {
+        .img-wrapper {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        span {
+            color: $primary-blue;
+        }
+    }
+}
+
+.function-item {
+    @include hover-lift;
+    cursor: pointer;
+    
+    &:hover {
+        img {
+            filter: brightness(1.2) saturate(1.3);
+        }
+    }
+}
+
+// Floating Animation
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.float-animation {
+    animation: float 3s ease-in-out infinite;
+}
+
+// Pulse Animation for Central Hub
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(74, 144, 194, 0.4);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 20px rgba(74, 144, 194, 0);
+    }
+}
+
+.pulse-animation {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+// Shimmer Effect
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+.shimmer {
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+}
+
+// Reveal animations for text elements
+.reveal-text {
+    overflow: hidden;
+    
+    span {
+        display: inline-block;
+        transform: translateY(100%);
+        transition: transform 0.8s $ease-out-expo;
+        
+        &.revealed {
+            transform: translateY(0);
+        }
+    }
+}
+
+// Enhanced box shadows for depth
+.depth-shadow {
+    box-shadow: 
+        0 4px 8px rgba(0, 0, 0, 0.1),
+        0 8px 16px rgba(0, 0, 0, 0.08),
+        0 16px 32px rgba(0, 0, 0, 0.06);
 }
 
 @mixin hover-lift($translateY: -5px, $scale: 1.05) {
