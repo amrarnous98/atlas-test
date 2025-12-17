@@ -732,26 +732,6 @@ const a11yEnhancements = {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             gsap.globalTimeline.timeScale(0.1);
         }
-        
-        // Add focus indicators
-        const focusableElements = document.querySelectorAll('.circle-btn, .function-item, .curved-function-item');
-        focusableElements.forEach(element => {
-            element.setAttribute('tabindex', '0');
-            
-            element.addEventListener('focus', () => {
-                gsap.to(element, {
-                    boxShadow: '0 0 0 3px rgba(74, 144, 194, 0.5)',
-                    duration: 0.2
-                });
-            });
-            
-            element.addEventListener('blur', () => {
-                gsap.to(element, {
-                    boxShadow: 'none',
-                    duration: 0.2
-                });
-            });
-        });
     }
 };
 
@@ -787,7 +767,6 @@ class ModalManager {
                 this.handleButtonClick(button);
             });
             
-            // Add hover effects for better UX
             button.addEventListener('mouseenter', () => {
                 button.style.transform = 'scale(1.05)';
                 button.style.transition = 'transform 0.3s ease';
@@ -797,7 +776,6 @@ class ModalManager {
                 button.style.transform = 'scale(1)';
             });
             
-            // Add keyboard navigation
             button.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
@@ -805,7 +783,6 @@ class ModalManager {
                 }
             });
             
-            // Make buttons focusable and accessible
             button.setAttribute('tabindex', '0');
             button.setAttribute('role', 'button');
             button.setAttribute('aria-label', button.querySelector('span').textContent);
