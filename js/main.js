@@ -12,11 +12,8 @@ class HRAnimationSystem {
     init() {
         // Wait for DOM and external resources to load
         window.addEventListener('load', () => {
-            this.startLoadingSequence();
+            this.startMainAnimation();
         });
-        
-        // Add loading screen to DOM
-        this.createLoadingScreen();
         
         // Initialize GSAP defaults
         this.setupGSAPDefaults();
@@ -25,20 +22,7 @@ class HRAnimationSystem {
         this.prepareElements();
     }
     
-    createLoadingScreen() {
-        const loadingHTML = `
-            <div class="loading-screen" id="loadingScreen">
-                <div class="loading-logo">
-                    <img src="./assets/icons/knowledge.png" alt="HR Management" class="loading-img">
-                </div>
-                <div class="loading-progress">
-                    <div class="progress-bar"></div>
-                </div>
-            </div>
-        `;
-        
-        document.body.insertAdjacentHTML('afterbegin', loadingHTML);
-    }
+
     
     setupGSAPDefaults() {
         // Register GSAP plugins if available
@@ -55,13 +39,83 @@ class HRAnimationSystem {
     }
     
     storeSVGOriginalStyles() {
-        const svgPaths = document.querySelectorAll('.svg-background svg path');
-        svgPaths.forEach(path => {
-            const fill = path.getAttribute('fill') || path.style.fill;
-            if (fill && fill !== 'none') {
-                path.style.setProperty('--original-fill', fill);
-                path.style.fill = 'transparent';
+        const svgElements = document.querySelectorAll('.svg-background svg path, .svg-background svg circle, .svg-background svg rect, .svg-background svg ellipse, .svg-background svg polygon, .svg-background svg polyline');
+        
+        svgElements.forEach(element => {
+            // Store original fill and stroke
+            const fill = element.getAttribute('fill') || element.style.fill;
+            const stroke = element.getAttribute('stroke') || element.style.stroke;
+            const strokeWidth = element.getAttribute('stroke-width') || element.style.strokeWidth || '2';
+            const clipPath = element.getAttribute('clip-path') || element.style.clipPath;
+            
+            // Skip elements with clipping paths to avoid visual issues
+            if (clipPath) {
+                element.classList.add('skip-animation');
+                return;
             }
+            
+            // Store original values
+            element.style.setProperty('--original-fill', fill || 'none');
+            element.style.setProperty('--original-stroke', stroke || 'none');
+            element.style.setProperty('--original-stroke-width', strokeWidth);
+            
+            // Only animate elements that have fills or strokes
+            if (fill && fill !== 'none' && fill !== 'transparent') {
+                element.style.fill = 'transparent';
+                // Use original stroke for drawing, or the fill color if no stroke
+                element.style.stroke = stroke && stroke !== 'none' ? stroke : fill;
+                element.style.strokeWidth = strokeWidth;
+            } else if (stroke && stroke !== 'none') {
+                // For stroke-only elements, keep them as stroke-only
+                element.style.stroke = stroke;
+                element.style.strokeWidth = strokeWidth;
+            } else {
+                // Skip elements with neither fill nor stroke
+                element.classList.add('skip-animation');
+            }
+        });
+        
+        // Handle groups and other elements (excluding foreignObject)
+        const svgGroups = document.querySelectorAll('.svg-background svg g');
+        svgGroups.forEach(group => {
+            const clipPath = group.getAttribute('clip-path') || group.style.clipPath;
+            const hasForeignObject = group.querySelector('foreignObject');
+            
+            // Skip groups with clipping paths or foreignObject elements
+            if (clipPath || hasForeignObject) {
+                group.classList.add('skip-animation');
+                return;
+            }
+            
+            const childElements = group.querySelectorAll('path, circle, rect, ellipse, polygon, polyline');
+            childElements.forEach(child => {
+                const fill = child.getAttribute('fill') || child.style.fill;
+                const stroke = child.getAttribute('stroke') || child.style.stroke;
+                const strokeWidth = child.getAttribute('stroke-width') || child.style.strokeWidth || '2';
+                const childClipPath = child.getAttribute('clip-path') || child.style.clipPath;
+                
+                // Skip child elements with clipping paths
+                if (childClipPath) {
+                    child.classList.add('skip-animation');
+                    return;
+                }
+                
+                // Store original values
+                child.style.setProperty('--original-fill', fill || 'none');
+                child.style.setProperty('--original-stroke', stroke || 'none');
+                child.style.setProperty('--original-stroke-width', strokeWidth);
+                
+                if (fill && fill !== 'none' && fill !== 'transparent') {
+                    child.style.fill = 'transparent';
+                    child.style.stroke = stroke && stroke !== 'none' ? stroke : fill;
+                    child.style.strokeWidth = strokeWidth;
+                } else if (stroke && stroke !== 'none') {
+                    child.style.stroke = stroke;
+                    child.style.strokeWidth = strokeWidth;
+                } else {
+                    child.classList.add('skip-animation');
+                }
+            });
         });
     }
     
@@ -93,38 +147,7 @@ class HRAnimationSystem {
         });
     }
     
-    startLoadingSequence() {
-        const loadingScreen = document.getElementById('loadingScreen');
-        const loadingImg = loadingScreen.querySelector('.loading-img');
-        const progressBar = loadingScreen.querySelector('.progress-bar');
-        
-        const loadingTL = gsap.timeline();
-        
-        // Animate loading screen
-        loadingTL
-            .to(loadingImg, {
-                opacity: 1,
-                scale: 1,
-                rotation: 360,
-                duration: 1,
-                ease: "back.out(1.7)"
-            })
-            .to(progressBar, {
-                x: '100%',
-                duration: 2,
-                ease: "power2.inOut"
-            }, "-=0.5")
-            .to(loadingScreen, {
-                opacity: 0,
-                scale: 0.8,
-                duration: 0.8,
-                ease: "power2.inOut",
-                onComplete: () => {
-                    loadingScreen.remove();
-                    this.startMainAnimation();
-                }
-            });
-    }
+
     
     startMainAnimation() {
         const pageWrapper = document.querySelector('.page-wrapper');
@@ -135,35 +158,52 @@ class HRAnimationSystem {
         // 1. Animate SVG first
         mainTL.add(this.animateSVG(), 0);
         
-        // 2. Animate central hub (most important element)
-        mainTL.add(this.animateCentralHub(), 1);
+        // 2. Animate central hub after SVG completes
+        mainTL.add(this.animateCentralHub(), ">");
         
-        // 3. Animate content sections in sequence
-        mainTL.add(this.animateContentSections(), 1.5);
+        // 3. Animate content sections after central hub starts
+        mainTL.add(this.animateContentSections(), ">-0.3");
         
         // 4. Add interactive enhancements
-        mainTL.call(() => this.addInteractiveEnhancements(), null, 3);
+        mainTL.call(() => this.addInteractiveEnhancements(), null, ">-1");
         
-        // 5. Start continuous animations
-        mainTL.call(() => this.startContinuousAnimations(), null, 4);
     }
     
     animateSVG() {
         const svgTL = gsap.timeline();
-        const svgPaths = document.querySelectorAll('.svg-background svg path');
-        const svgGroups = document.querySelectorAll('.svg-background svg g');
+        // Only select elements without clipping paths and exclude foreignObject
+        const svgElements = document.querySelectorAll('.svg-background svg path:not(.skip-animation), .svg-background svg circle:not(.skip-animation), .svg-background svg rect:not(.skip-animation), .svg-background svg ellipse:not(.skip-animation), .svg-background svg polygon:not(.skip-animation), .svg-background svg polyline:not(.skip-animation)');
+        const svgGroups = document.querySelectorAll('.svg-background svg g:not(.skip-animation):not([clip-path])');
         
         // Animate SVG container first
         svgTL.fromTo('.svg-background svg', 
             { opacity: 0, scale: 0.8, rotation: -5 },
-            { opacity: 1, scale: 1, rotation: 0, duration: 1.5, ease: "power2.out" }
+            { opacity: 1, scale: 1, rotation: 0, duration: 0.8, ease: "power2.out" }
         );
         
-        // Animate paths with drawing effect
-        svgPaths.forEach((path, index) => {
-            const pathLength = path.getTotalLength?.() || 1000;
+        // Animate all drawable elements with drawing effect (excluding clipped ones)
+        svgElements.forEach((element, index) => {
+            let pathLength;
             
-            svgTL.fromTo(path,
+            // Calculate perimeter/length for different element types
+            if (element.tagName === 'path') {
+                pathLength = element.getTotalLength?.() || 1000;
+            } else if (element.tagName === 'circle') {
+                const r = parseFloat(element.getAttribute('r') || 50);
+                pathLength = 2 * Math.PI * r;
+            } else if (element.tagName === 'rect') {
+                const width = parseFloat(element.getAttribute('width') || 100);
+                const height = parseFloat(element.getAttribute('height') || 100);
+                pathLength = 2 * (width + height);
+            } else if (element.tagName === 'ellipse') {
+                const rx = parseFloat(element.getAttribute('rx') || 50);
+                const ry = parseFloat(element.getAttribute('ry') || 30);
+                pathLength = Math.PI * (3 * (rx + ry) - Math.sqrt((3 * rx + ry) * (rx + 3 * ry)));
+            } else {
+                pathLength = 800; // Default for polygons and other shapes
+            }
+            
+            svgTL.fromTo(element,
                 {
                     strokeDasharray: pathLength,
                     strokeDashoffset: pathLength,
@@ -171,31 +211,98 @@ class HRAnimationSystem {
                 },
                 {
                     strokeDashoffset: 0,
-                    duration: 1.2,
+                    duration: 0.6,
                     ease: "power2.inOut",
                     onComplete: () => {
-                        // Fill the path after drawing
-                        gsap.to(path, {
-                            fill: path.style.getPropertyValue('--original-fill') || '#4A90C2',
-                            duration: 0.5,
-                            ease: "power2.out"
+                        // Restore element to original state
+                        const originalFill = element.style.getPropertyValue('--original-fill');
+                        const originalStroke = element.style.getPropertyValue('--original-stroke');
+                        const originalStrokeWidth = element.style.getPropertyValue('--original-stroke-width');
+                        
+                        gsap.to(element, {
+                            fill: originalFill === 'none' ? 'none' : originalFill,
+                            duration: 0.3,
+                            ease: "power2.out",
+                            onComplete: () => {
+                                // Restore original stroke properties
+                                element.style.stroke = originalStroke === 'none' ? 'none' : originalStroke;
+                                element.style.strokeWidth = originalStrokeWidth;
+                                element.style.strokeDasharray = 'none';
+                                element.style.strokeDashoffset = '0';
+                            }
                         });
                     }
                 }, `-=${Math.min(index * 0.08, 1.2)}`
             );
         });
         
-        // Animate groups
+        // For groups with complex content, animate them with drawing effect too
         svgGroups.forEach((group, index) => {
-            svgTL.to(group,
-                {
-                    opacity: 1,
-                    scale: 1,
-                    duration: 1,
-                    ease: "back.out(1.7)"
-                }, `-=${Math.min(index * 0.2, 1)}`
-            );
+            const childElements = group.querySelectorAll('path:not(.skip-animation), circle:not(.skip-animation), rect:not(.skip-animation), ellipse:not(.skip-animation), polygon:not(.skip-animation), polyline:not(.skip-animation)');
+            
+            if (childElements.length > 0) {
+                childElements.forEach((child, childIndex) => {
+                    const pathLength = child.getTotalLength?.() || 600;
+                    
+                    svgTL.fromTo(child,
+                        {
+                            strokeDasharray: pathLength,
+                            strokeDashoffset: pathLength,
+                            fill: 'transparent',
+                            opacity: 1
+                        },
+                        {
+                            strokeDashoffset: 0,
+                            duration: 0.5,
+                            ease: "power2.inOut",
+                            onComplete: () => {
+                                const originalFill = child.style.getPropertyValue('--original-fill');
+                                const originalStroke = child.style.getPropertyValue('--original-stroke');
+                                const originalStrokeWidth = child.style.getPropertyValue('--original-stroke-width');
+                                
+                                gsap.to(child, {
+                                    fill: originalFill === 'none' ? 'none' : originalFill,
+                                    duration: 0.2,
+                                    ease: "power2.out",
+                                    onComplete: () => {
+                                        child.style.stroke = originalStroke === 'none' ? 'none' : originalStroke;
+                                        child.style.strokeWidth = originalStrokeWidth;
+                                        child.style.strokeDasharray = 'none';
+                                        child.style.strokeDashoffset = '0';
+                                    }
+                                });
+                            }
+                        }, `-=${Math.min((index + childIndex) * 0.05, 1)}`
+                    );
+                });
+            } else {
+                // For groups without drawable children, use scale animation
+                svgTL.fromTo(group,
+                    { opacity: 0, scale: 0.8 },
+                    { 
+                        opacity: 1, 
+                        scale: 1, 
+                        duration: 0.4, 
+                        ease: "back.out(1.7)"
+                    }, 
+                    `-=${Math.min(index * 0.1, 0.4)}`
+                );
+            }
         });
+        
+        // Handle clipped elements separately (excluding foreignObject completely)
+        const clippedElements = document.querySelectorAll('.svg-background svg .skip-animation:not([clip-path]) path, .svg-background svg .skip-animation:not([clip-path]) circle, .svg-background svg .skip-animation:not([clip-path]) rect');
+        if (clippedElements.length > 0) {
+            svgTL.fromTo(clippedElements,
+                { opacity: 0 },
+                { 
+                    opacity: 1, 
+                    duration: 0.5, 
+                    ease: "power2.out",
+                    stagger: 0.05
+                }, 0.3
+            );
+        }
         
         return svgTL;
     }
@@ -381,55 +488,7 @@ class HRAnimationSystem {
             });
         }
     }
-    
-    startContinuousAnimations() {
-        // Float animation for certain elements
-        const floatingElements = document.querySelectorAll('.hr-info-box, .central-hub img');
-        floatingElements.forEach((element, index) => {
-            gsap.to(element, {
-                y: '-10px',
-                duration: 2 + (index * 0.2),
-                ease: "power2.inOut",
-                yoyo: true,
-                repeat: -1
-            });
-        });
-        
-        // Pulse animation for central hub
-        const centralBrain = document.querySelector('.central-brain');
-        if (centralBrain) {
-            gsap.to(centralBrain, {
-                scale: 1.05,
-                duration: 2,
-                ease: "power2.inOut",
-                yoyo: true,
-                repeat: -1
-            });
-        }
-        
-        // Shimmer effect on buttons periodically
-        setInterval(() => {
-            const randomButtons = document.querySelectorAll('.circle-btn');
-            const randomButton = randomButtons[Math.floor(Math.random() * randomButtons.length)];
-            if (randomButton) {
-                const shimmer = document.createElement('div');
-                shimmer.classList.add('shimmer');
-                shimmer.style.cssText = `
-                    position: absolute;
-                    top: 0;
-                    left: 0;
-                    right: 0;
-                    bottom: 0;
-                    border-radius: inherit;
-                    pointer-events: none;
-                `;
-                randomButton.style.position = 'relative';
-                randomButton.appendChild(shimmer);
-                
-                setTimeout(() => shimmer.remove(), 2000);
-            }
-        }, 5000);
-    }
+
     
     // Public methods for external control
     playAnimation(target, animation = 'bounce') {

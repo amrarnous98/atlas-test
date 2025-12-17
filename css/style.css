@@ -65,11 +65,11 @@
   stroke-dashoffset: 0;
   fill: var(--original-fill);
 }
-.svg-background svg g {
+.svg-background svg g:not(.no-animate) {
   opacity: 0;
   transform: scale(0.8);
 }
-.svg-background svg g.animated {
+.svg-background svg g:not(.no-animate).animated {
   opacity: 1;
   transform: scale(1);
 }
@@ -130,7 +130,7 @@
   transform: scale(1.1) rotate(5deg);
 }
 .circle-btn:hover span {
-  color: #4A90C2;
+  color: #FFFFFF;
 }
 
 .function-item {
