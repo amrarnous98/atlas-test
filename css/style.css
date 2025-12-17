@@ -870,4 +870,35 @@ body {
   max-width: 60px;
 }
 
+.top-admin-functions-text {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+}
+.top-admin-functions-text .admin-functions-label h3 {
+  color: #2C3E50;
+  font-size: 1.1rem;
+  margin: 0;
+  font-weight: 700;
+  max-width: 134px;
+}
+
+.bottom-components-text {
+  bottom: 105px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+}
+.bottom-components-text .components-label {
+  text-align: center;
+}
+.bottom-components-text .components-label h3 {
+  color: #2C3E50;
+  font-size: 1.1rem;
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
 /*# sourceMappingURL=style.css.map */
