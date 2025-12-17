@@ -1,10 +1,10 @@
-// ===== PREMIUM GSAP ANIMATIONS FOR HR MANAGEMENT SYSTEM =====
 
 class HRAnimationSystem {
     constructor() {
         this.tl = gsap.timeline();
         this.isAnimating = false;
         this.animatedElements = new Set();
+        this.currentTheme = 'light';
         
         this.init();
     }
@@ -20,6 +20,9 @@ class HRAnimationSystem {
         
         // Prepare elements for animation
         this.prepareElements();
+        
+        // Initialize theme system
+        this.initThemeSystem();
     }
     
 
@@ -489,6 +492,199 @@ class HRAnimationSystem {
         }
     }
 
+    // ===== THEME SYSTEM =====
+    initThemeSystem() {
+        // Check for saved theme preference or default to light
+        const savedTheme = localStorage.getItem('hr-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+        
+        // Apply initial theme
+        this.setTheme(initialTheme, false);
+        
+        // Set up theme toggle button
+        const themeToggle = document.getElementById('themeToggle');
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => this.toggleTheme());
+        }
+        
+        // Listen for system theme changes
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+            if (!localStorage.getItem('hr-theme')) {
+                this.setTheme(e.matches ? 'dark' : 'light', true);
+            }
+        });
+    }
+    
+    toggleTheme() {
+        const newTheme = this.currentTheme === 'light' ? 'dark' : 'light';
+        this.setTheme(newTheme, true);
+    }
+    
+    setTheme(theme, animate = true) {
+        this.currentTheme = theme;
+        
+        // Store theme preference
+        localStorage.setItem('hr-theme', theme);
+        
+        if (animate) {
+            // Smooth transition animation
+            const tl = gsap.timeline();
+            
+            // Fade out
+            tl.to('.page-wrapper', { 
+                opacity: 0.7, 
+                duration: 0.3, 
+                ease: "power2.out" 
+            });
+            
+            // Apply theme
+            tl.call(() => {
+                document.documentElement.setAttribute('data-theme', theme);
+                this.updateSVGTheme();
+            });
+            
+            // Fade in with new theme
+            tl.to('.page-wrapper', { 
+                opacity: 1, 
+                duration: 0.4, 
+                ease: "power2.out" 
+            });
+            
+            // Animate toggle button
+            this.animateToggleButton();
+        } else {
+            // Immediate theme application
+            document.documentElement.setAttribute('data-theme', theme);
+            this.updateSVGTheme();
+        }
+    }
+    
+    updateSVGTheme() {
+        const svgElements = document.querySelectorAll('.svg-background svg path, .svg-background svg circle, .svg-background svg rect, .svg-background svg ellipse, .svg-background svg polygon, .svg-background svg polyline');
+        
+        svgElements.forEach(element => {
+            if (element.classList.contains('skip-animation')) return;
+            
+            const originalFill = element.style.getPropertyValue('--original-fill');
+            const originalStroke = element.style.getPropertyValue('--original-stroke');
+            
+            if (originalFill && originalFill !== 'none') {
+                if (this.currentTheme === 'dark') {
+                    // Convert colors for dark theme
+                    const darkFill = this.convertToDarkTheme(originalFill);
+                    element.setAttribute('fill', darkFill);
+                } else {
+                    // Restore original colors
+                    element.setAttribute('fill', originalFill);
+                }
+            }
+            
+            if (originalStroke && originalStroke !== 'none') {
+                if (this.currentTheme === 'dark') {
+                    const darkStroke = this.convertToDarkTheme(originalStroke);
+                    element.setAttribute('stroke', darkStroke);
+                } else {
+                    element.setAttribute('stroke', originalStroke);
+                }
+            }
+        });
+    }
+    
+    convertToDarkTheme(color) {
+        // Enhanced color conversion for dark theme
+        const colorMap = {
+            '#99CACC': '#7db8e8',    // Light blue to dark blue
+            '#2473AB': '#5ba3d4',    // Dark blue to lighter blue
+            '#F9AA41': '#f5c564',    // Orange to lighter orange
+            '#68B9C4': '#7db8e8',    // Teal to dark blue
+            '#FCAD47': '#f5c564',    // Yellow-orange to lighter orange
+            '#62B9C5': '#7db8e8',    // Blue-green to dark blue
+            '#488BB7': '#5ba3d4',    // Medium blue to lighter blue
+            '#1B6FAD': '#5ba3d4',    // Dark blue to lighter blue
+            '#F9E5B9': '#4a3a2a',    // Light orange to dark orange
+            '#CBEFF3': '#2a4a5a',    // Light blue to dark blue
+        };
+        
+        // Check for exact matches first
+        if (colorMap[color]) {
+            return colorMap[color];
+        }
+        
+        // Handle RGB and RGBA colors
+        if (color.startsWith('rgb')) {
+            return this.adjustRGBForDarkTheme(color);
+        }
+        
+        // Handle hex colors
+        if (color.startsWith('#')) {
+            return this.adjustHexForDarkTheme(color);
+        }
+        
+        // Handle gradients
+        if (color.includes('gradient')) {
+            return this.convertGradientToDarkTheme(color);
+        }
+        
+        return color; // Return original if no conversion found
+    }
+    
+    adjustRGBForDarkTheme(rgb) {
+        // Parse RGB values and adjust for dark theme
+        const matches = rgb.match(/rgb\\(([^)]+)\\)/);
+        if (!matches) return rgb;
+        
+        const values = matches[1].split(',').map(v => parseInt(v.trim()));
+        
+        // Increase brightness for dark backgrounds
+        const adjusted = values.map(v => Math.min(255, v + 60));
+        
+        return `rgb(${adjusted.join(', ')})`;
+    }
+    
+    adjustHexForDarkTheme(hex) {
+        // Convert hex to RGB, adjust, and convert back
+        const r = parseInt(hex.slice(1, 3), 16);
+        const g = parseInt(hex.slice(3, 5), 16);
+        const b = parseInt(hex.slice(5, 7), 16);
+        
+        // Increase brightness
+        const adjustedR = Math.min(255, r + 60);
+        const adjustedG = Math.min(255, g + 60);
+        const adjustedB = Math.min(255, b + 60);
+        
+        return `#${adjustedR.toString(16).padStart(2, '0')}${adjustedG.toString(16).padStart(2, '0')}${adjustedB.toString(16).padStart(2, '0')}`;
+    }
+    
+    convertGradientToDarkTheme(gradient) {
+        // For complex gradients, simplify to solid colors in dark mode
+        if (gradient.includes('angular')) {
+            return '#5ba3d4'; // Default to primary blue
+        }
+        if (gradient.includes('radial')) {
+            return '#f5c564'; // Default to primary orange
+        }
+        return gradient;
+    }
+    
+    animateToggleButton() {
+        const toggleBtn = document.getElementById('themeToggle');
+        if (!toggleBtn) return;
+        
+        // Button bounce animation
+        gsap.fromTo(toggleBtn, 
+            { scale: 1, rotation: 0 },
+            { 
+                scale: 1.2, 
+                rotation: 360, 
+                duration: 0.6, 
+                ease: "back.out(1.7)",
+                yoyo: true,
+                repeat: 1
+            }
+        );
+    }
+
     
     // Public methods for external control
     playAnimation(target, animation = 'bounce') {
@@ -528,35 +724,6 @@ class HRAnimationSystem {
 document.addEventListener('DOMContentLoaded', () => {
     window.hrAnimationSystem = new HRAnimationSystem();
 });
-
-// ===== ADDITIONAL UTILITY FUNCTIONS =====
-
-// Performance monitoring
-const performanceMonitor = {
-    start: performance.now(),
-    
-    log(label) {
-        console.log(`${label}: ${(performance.now() - this.start).toFixed(2)}ms`);
-    },
-    
-    reset() {
-        this.start = performance.now();
-    }
-};
-
-// Animation debugging (only in development)
-if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-    window.debugAnimations = () => {
-        const style = document.createElement('style');
-        style.textContent = `
-            * {
-                outline: 1px solid rgba(255, 0, 0, 0.3) !important;
-                animation-duration: 5s !important;
-            }
-        `;
-        document.head.appendChild(style);
-    };
-}
 
 // Accessibility enhancements
 const a11yEnhancements = {
